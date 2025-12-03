@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Savory Bites | Classy Dining for Dates & Events</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;700&display=swap"
+        rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            green: '#047857',
+                            gold: '#d9b44a',
+                            dark: '#1f2937',
+                            light: '#ffffff',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Lato', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f0f0f0;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #047857;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #065f46;
+        }
+
+        .hero-slide {
+            height: 100vh;
+            background-size: cover;
+            background-position: center;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .slide-1 {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)), url('assets/images/pexels-chanwalrus-958545.jpg');
+        }
+
+        .slide-2 {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)), url('assets/images/pexels-valeriya-1484516.jpg');
+        }
+
+        .slide-3 {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)), url('assets/images/pexels-itfeelslikefilm-590477.jpg');
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.9s ease-out forwards;
+        }
+
+        .mobile-menu-slide {
+            transform: translateX(100%);
+            transition: transform 0.4s ease-out;
+        }
+
+        .mobile-menu-slide.open {
+            transform: translateX(0);
+        }
+
+        @keyframes bounce {
+
+            0%,
+            20%,
+            50%,
+            80%,
+            100% {
+                transform: translateY(0);
+            }
+
+            40% {
+                transform: translateY(-10px);
+            }
+
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+
+        .animate-bounce {
+            animation: bounce 2s infinite;
+        }
+    </style>
+</head>
+
+<body class="bg-brand-light text-brand-dark font-sans leading-relaxed">
+
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-white/95 backdrop-blur-md shadow-lg py-4">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <a href="#"
+                class="font-serif text-2xl font-bold text-brand-dark flex items-center gap-2 hover:text-brand-green transition duration-300">
+                <img src="assets/images/savory-bites-resturant.jpg" alt="Savory Bites Restaurant Logo"
+                    class="h-12 w-auto">
+            </a>
+
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#home" class="hover:text-brand-green transition font-medium">Home</a>
+                <a href="#about" class="hover:text-brand-green transition font-medium">Venue</a>
+                <a href="#gallery" class="hover:text-brand-green transition font-medium">Gallery</a>
+                <a href="#menu" class="hover:text-brand-green transition font-medium">Menu</a>
+                <a href="#services" class="hover:text-brand-green transition font-medium">Events</a>
+                <a href="#contact" class="hover:text-brand-green transition font-medium">Contact</a>
+                <a href="#contact"
+                    class="px-6 py-2 bg-brand-green text-white rounded-full font-semibold hover:bg-opacity-90 transition duration-300 shadow-xl hover:scale-[1.02]">Reserve
+                    a Table</a>
+            </div>
+
+            <button id="menu-btn"
+                class="md:hidden text-2xl text-brand-dark focus:outline-none hover:text-brand-green transition duration-300">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <div id="mobile-menu-overlay" class="fixed inset-0 bg-brand-dark/70 z-[55] md:hidden hidden"></div>
+
+    <div id="mobile-menu"
+        class="fixed top-0 right-0 h-full w-64 bg-white shadow-2xl z-[60] mobile-menu-slide md:hidden">
+        <div class="flex justify-end p-6 border-b border-gray-100">
+            <button id="close-menu-btn" class="text-3xl text-brand-dark hover:text-brand-green transition duration-300">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="flex flex-col p-6 space-y-4 text-lg font-serif">
+            <a href="#home"
+                class="block hover:text-brand-green transition duration-200 py-2 border-b border-gray-100">Home</a>
+            <a href="#about"
+                class="block hover:text-brand-green transition duration-200 py-2 border-b border-gray-100">Venue</a>
+            <a href="#gallery"
+                class="block hover:text-brand-green transition duration-200 py-2 border-b border-gray-100">Gallery</a>
+            <a href="#menu"
+                class="block hover:text-brand-green transition duration-200 py-2 border-b border-gray-100">Menu</a>
+            <a href="#services"
+                class="block hover:text-brand-green transition duration-200 py-2 border-b border-gray-100">Events</a>
+            <a href="#contact"
+                class="block hover:text-brand-green transition duration-200 py-2 border-b border-gray-100">Contact</a>
+            <a href="#contact"
+                class="block px-4 py-2 mt-4 text-center bg-brand-green text-white rounded-full font-sans font-semibold hover:bg-opacity-90 transition">Reserve
+                a Table</a>
+        </div>
+    </div>
+
+    <section id="home"
+        x-data="{ currentSlide: 1, totalSlides: 3, advance: () => { currentSlide = (currentSlide % totalSlides) + 1 }, start: () => { setInterval(advance, 8000) } }"
+        x-init="start()" class="relative h-screen overflow-hidden">
+
+        <div class="absolute inset-0 transition-opacity duration-1000 ease-in-out"
+            :class="{ 'opacity-100': currentSlide === 1, 'opacity-0': currentSlide !== 1 }">
+            <div class="hero-slide slide-1 flex items-center justify-center text-center text-white px-6">
+                <div class="max-w-4xl pt-24 animate-fade-in-up">
+                    <span
+                        class="uppercase tracking-widest text-brand-gold font-bold mb-4 block [animation-delay:0.3s] opacity-0 fade-in-up text-lg">Sophisticated
+                        Dining in Nairobi</span>
+                    <h1
+                        class="font-serif text-6xl md:text-8xl font-bold mb-6 [animation-delay:0.5s] opacity-0 fade-in-up leading-tight">
+                        Where Every Occasion is Elevated</h1>
+                    <p
+                        class="text-xl md:text-2xl mb-8 font-light text-gray-200 [animation-delay:0.7s] opacity-0 fade-in-up">
+                        Perfectly setting the stage for romantic dates, family milestones, and special celebrations.</p>
+                    <div
+                        class="flex flex-col md:flex-row gap-6 justify-center [animation-delay:0.9s] opacity-0 fade-in-up">
+                        <a href="#contact"
+                            class="px-10 py-3 bg-brand-green text-white rounded-full font-bold hover:bg-opacity-90 transition duration-300 transform hover:scale-[1.03] shadow-xl">Book
+                            a Reservation</a>
+                        <a href="#services"
+                            class="px-10 py-3 border-2 border-brand-gold text-brand-gold rounded-full font-bold hover:bg-brand-gold hover:text-brand-dark transition duration-300 transform hover:scale-[1.03]">Plan
+                            an Event</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute inset-0 transition-opacity duration-1000 ease-in-out"
+            :class="{ 'opacity-100': currentSlide === 2, 'opacity-0': currentSlide !== 2 }">
+            <div class="hero-slide slide-2 flex items-center justify-center text-center text-white px-6">
+                <div class="max-w-4xl pt-24">
+                    <span class="uppercase tracking-widest text-brand-gold font-bold mb-4 block text-lg">Unforgettable
+                        Celebrations</span>
+                    <h1 class="font-serif text-6xl md:text-8xl font-bold mb-6 leading-tight">Host Your Milestone Event
+                    </h1>
+                    <p class="text-xl md:text-2xl mb-8 font-light text-gray-200">The perfect private space for small
+                        graduation dinners and intimate gatherings.</p>
+                    <a href="#contact"
+                        class="px-10 py-3 bg-brand-gold text-brand-dark rounded-full font-bold hover:bg-opacity-90 transition duration-300 transform hover:scale-[1.03] shadow-xl">Inquire
+                        About Venue</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute inset-0 transition-opacity duration-1000 ease-in-out"
+            :class="{ 'opacity-100': currentSlide === 3, 'opacity-0': currentSlide !== 3 }">
+            <div class="hero-slide slide-3 flex items-center justify-center text-center text-white px-6">
+                <div class="max-w-4xl pt-24">
+                    <span class="uppercase tracking-widest text-brand-gold font-bold mb-4 block text-lg">A La Carte
+                        Menu</span>
+                    <h1 class="font-serif text-6xl md:text-8xl font-bold mb-6 leading-tight">Cuisine That Exceeds
+                        Expectation</h1>
+                    <p class="text-xl md:text-2xl mb-8 font-light text-gray-200">Elevated African dishes using the
+                        finest, freshest ingredients.</p>
+                    <a href="#menu"
+                        class="px-10 py-3 border-2 border-white text-white rounded-full font-bold hover:bg-white hover:text-brand-dark transition duration-300 transform hover:scale-[1.03]">View
+                        Our Menu</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 flex space-x-3 z-20">
+            <template x-for="i in totalSlides" :key="i">
+                <button @click="currentSlide = i" class="w-3 h-3 rounded-full transition-colors duration-300"
+                    :class="{ 'bg-brand-gold': currentSlide === i, 'bg-white/50 hover:bg-white': currentSlide !== i }"></button>
+            </template>
+        </div>
+
+    </section>
+
+    <section id="about" class="py-24 container mx-auto px-6 animate-on-scroll">
+        <div class="grid md:grid-cols-2 gap-16 items-center">
+            <div class="relative">
+                <img src="assets/images/traditional-fried-whole-tilapia-served-kisumu-fish-restaurant-kenya-traditional-fried-whole-tilapia-403682889.png"
+                    alt="Classy interior of Savory Bites"
+                    class="rounded-lg shadow-2xl w-full object-cover h-[500px] transition duration-500 hover:shadow-3xl hover:brightness-105">
+                <div
+                    class="absolute -bottom-8 -right-8 bg-brand-gold p-8 rounded-lg shadow-xl hidden md:block text-brand-dark">
+                    <p class="font-serif text-3xl font-bold">Elegant Since 2024</p>
+                    <p class="text-md">Nairobi's Premier Dining</p>
+                </div>
+            </div>
+
+            <div>
+                <h2 class="font-serif text-4xl font-bold text-brand-dark mb-4">The Savory Bites Venue</h2>
+                <div class="w-16 h-1 bg-brand-green mb-8"></div>
+                <h3 class="text-xl text-gray-600 mb-8 italic">Where ambiance and cuisine meet perfection.</h3>
+
+                <p class="text-gray-700 leading-loose mb-6 text-lg">
+                    We specialize in authentic African cuisine, offering a rich selection of traditional dishes crafted
+                    with genuine flavors, fresh ingredients, and time-honored recipes. Our mission is to bring the
+                    vibrant culinary heritage of Africa to our customers, delivering high-quality meals that celebrate
+                    culture, community, and exceptional taste.
+                </p>
+
+                <p class="text-gray-600 leading-relaxed mb-6">
+                    Our space is designed with deep greens, polished woods, and subtle gold accents to ensure every date
+                    night, anniversary, or small graduation dinner feels intimate and sophisticated.
+                </p>
+
+                <a href="#contact"
+                    class="text-brand-green font-bold hover:underline decoration-2 underline-offset-4 hover:text-brand-dark transition duration-300">Book
+                    Your Experience <i class="fa-solid fa-calendar-check ml-2"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="py-24 bg-brand-light animate-on-scroll">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="font-serif text-4xl font-bold text-brand-dark mb-4">A Glimpse Inside Savory Bites</h2>
+                <div class="w-16 h-1 bg-brand-green mx-auto mb-6"></div>
+                <p class="text-gray-600 text-lg">Experience the elegance that awaits your next special occasion.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="overflow-hidden rounded-lg shadow-lg group h-64">
+                    <img src="assets/images/pexels-chanwalrus-958545.jpg" alt="Intimate Dining Area"
+                        class="h-full w-full object-cover transform transition duration-500 group-hover:scale-110">
+                </div>
+                <div class="overflow-hidden rounded-lg shadow-lg group h-64">
+                    <img src="assets/images/pexels-mali-64208.jpg" alt="Private Event Table Setup"
+                        class="h-full w-full object-cover transform transition duration-500 group-hover:scale-110">
+                </div>
+                <div class="overflow-hidden rounded-lg shadow-lg group h-64">
+                    <img src="assets/images/pexels-robinstickel-70497.jpg" alt="Beautifully Plated Dish"
+                        class="h-full w-full object-cover transform transition duration-500 group-hover:scale-110">
+                </div>
+                <div class="overflow-hidden rounded-lg shadow-lg group h-64">
+                    <img src="assets/images/pexels-valeriya-1484516.jpg" alt="Elegant Restaurant Interior"
+                        class="h-full w-full object-cover transform transition duration-500 group-hover:scale-110">
+                </div>
+                <div class="overflow-hidden rounded-lg shadow-lg group h-64">
+                    <img src="assets/images/pexels-itfeelslikefilm-590477.jpg" alt="Restaurant Dining Experience"
+                        class="h-full w-full object-cover transform transition duration-500 group-hover:scale-110">
+                </div>
+                <div class="overflow-hidden rounded-lg shadow-lg group h-64">
+                    <img src="assets/images/pexels-igor-starkov-233202-914388.jpg" alt="Interior Decor Details"
+                        class="h-full w-full object-cover transform transition duration-500 group-hover:scale-110">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" class="py-24 bg-gray-100 animate-on-scroll"
+        x-data="{ activeTab: 'breakfast', showToast: false }">
+        <!-- Toast Notification -->
+        <div x-show="showToast" x-transition:enter="transition ease-out duration-300"
+            x-transition:enter-start="opacity-0 -translate-y-full" x-transition:enter-end="opacity-100 translate-y-0"
+            x-transition:leave="transition ease-in duration-300" x-transition:leave-start="opacity-100 translate-y-0"
+            x-transition:leave-end="opacity-0 -translate-y-full"
+            class="fixed top-24 left-1/2 transform -translate-x-1/2 z-50 bg-brand-dark text-white px-8 py-4 rounded-full shadow-2xl flex items-center gap-3 border border-brand-gold/30"
+            style="display: none;">
+            <i class="fa-solid fa-circle-info text-brand-gold text-xl"></i>
+            <span class="font-medium">Coming soon, thank you for visiting!!</span>
+        </div>
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="font-serif text-4xl font-bold text-brand-dark mb-4">Refined Menu Selections</h2>
+                <div class="w-16 h-1 bg-brand-gold mx-auto mb-6"></div>
+                <p class="text-gray-600 text-lg">Explore our culinary offerings by category.</p>
+            </div>
+
+            <!-- Tabs -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <template x-for="tab in ['breakfast', 'meals', 'snacks', 'dessert', 'drinks']">
+                    <button @click="activeTab = tab"
+                        class="px-8 py-3 rounded-full font-bold transition-all duration-300 capitalize border-2 text-lg"
+                        :class="activeTab === tab ? 'bg-brand-green text-white border-brand-green shadow-lg scale-105' : 'bg-white text-gray-600 border-gray-200 hover:border-brand-green hover:text-brand-green'">
+                        <span x-text="tab"></span>
+                    </button>
+                </template>
+            </div>
+
+            <!-- Content Area -->
+            <div class="min-h-[600px]">
+
+                <!-- Breakfast -->
+                <div x-show="activeTab === 'breakfast'" x-transition:enter="transition ease-out duration-500"
+                    x-transition:enter-start="opacity-0 translate-y-8"
+                    x-transition:enter-end="opacity-100 translate-y-0" class="grid md:grid-cols-3 gap-8">
+
+                    <div
+                        class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 group">
+                        <div
+                            class="h-56 bg-gray-200 flex flex-col items-center justify-center text-gray-400 relative group-hover:bg-gray-300 transition cursor-pointer">
+                            <i class="fa-solid fa-cloud-arrow-up text-4xl mb-2"></i>
+                            <span class="text-sm font-medium">Upload Image</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-serif text-xl font-bold text-brand-dark">Artisan Avocado Toast</h3>
+                                <span class="text-brand-green font-bold">Ksh 850</span>
+                            </div>
+                            <p class="text-gray-600 text-sm">Smashed avocado, poached eggs, and chili flakes on
+                                sourdough.</p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 group">
+                        <div
+                            class="h-56 bg-gray-200 flex flex-col items-center justify-center text-gray-400 relative group-hover:bg-gray-300 transition cursor-pointer">
+                            <i class="fa-solid fa-cloud-arrow-up text-4xl mb-2"></i>
+                            <span class="text-sm font-medium">Upload Image</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-serif text-xl font-bold text-brand-dark">Savory Bites Full English</h3>
+                                <span class="text-brand-green font-bold">Ksh 1,200</span>
+                            </div>
+                            <p class="text-gray-600 text-sm">Eggs, bacon, sausage, beans, mushrooms, and toast.</p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 group">
+                        <div
+                            class="h-56 bg-gray-200 flex flex-col items-center justify-center text-gray-400 relative group-hover:bg-gray-300 transition cursor-pointer">
+                            <i class="fa-solid fa-cloud-arrow-up text-4xl mb-2"></i>
+                            <span class="text-sm font-medium">Upload Image</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-serif text-xl font-bold text-brand-dark">Fluffy Blueberry Pancakes</h3>
+                                <span class="text-brand-green font-bold">Ksh 950</span>
+                            </div>
+                            <p class="text-gray-600 text-sm">Stack of three pancakes with maple syrup and fresh berries.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 group">
+                        <div
+                            class="h-56 bg-gray-200 flex flex-col items-center justify-center text-gray-400 relative group-hover:bg-gray-300 transition cursor-pointer">
+                            <i class="fa-solid fa-cloud-arrow-up text-4xl mb-2"></i>
+                            <span class="text-sm font-medium">Upload Image</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-serif text-xl font-bold text-brand-dark">Smoked Salmon Bagel</h3>
+                                <span class="text-brand-green font-bold">Ksh 1,100</span>
+                            </div>
+                            <p class="text-gray-600 text-sm">Toasted bagel with cream cheese, capers, and smoked salmon.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 group">
+                        <div
+                            class="h-56 bg-gray-200 flex flex-col items-center justify-center text-gray-400 relative group-hover:bg-gray-300 transition cursor-pointer">
+                            <i class="fa-solid fa-cloud-arrow-up text-4xl mb-2"></i>
+                            <span class="text-sm font-medium">Upload Image</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-serif text-xl font-bold text-brand-dark">Tropical Granola Bowl</h3>
+                                <span class="text-brand-green font-bold">Ksh 750</span>
+                            </div>
+                            <p class="text-gray-600 text-sm">House-made granola, greek yogurt, honey, and seasonal
+                                fruits.</p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 group">
+                        <div
+                            class="h-56 bg-gray-200 flex flex-col items-center justify-center text-gray-400 relative group-hover:bg-gray-300 transition cursor-pointer">
+                            <i class="fa-solid fa-cloud-arrow-up text-4xl mb-2"></i>
+                            <span class="text-sm font-medium">Upload Image</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-serif text-xl font-bold text-brand-dark">Spicy Breakfast Burrito</h3>
+                                <span class="text-brand-green font-bold">Ksh 900</span>
+                            </div>
+                            <p class="text-gray-600 text-sm">Scrambled eggs, chorizo, cheese, and salsa in a tortilla
+                                wrap.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Meals -->
+                <div x-show="activeTab === 'meals'" style="display: none;"
+                    x-transition:enter="transition ease-out duration-500"
+                    x-transition:enter-start="opacity-0 translate-y-8"
+                    x-transition:enter-end="opacity-100 translate-y-0" class="grid md:grid-cols-3 gap-8">
+
+                    <div
+                        class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 group">
+                        <div
+                            class="h-56 bg-gray-200 flex flex-col items-center justify-center text-gray-400 relative group-hover:bg-gray-300 transition cursor-pointer">
+                            <i class="fa-solid fa-cloud-arrow-up text-4xl mb-2"></i>
+                            <span class="text-sm font-medium">Upload Image</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-serif text-xl font-bold text-brand-dark">Signature Grilled Goat</h3>
+                                <span class="text-brand-green font-bold">Ksh 1,800</span>
+                            </div>
+                            <p class="text-gray-600 text-sm">Finely spiced rack of goat, slow-grilled to perfection.</p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 group">
+                        <div
+                            class="h-56 bg-gray-200 flex flex-col items-center justify-center text-gray-400 relative group-hover:bg-gray-300 transition cursor-pointer">
+                            <i class="fa-solid fa-cloud-arrow-up text-4xl mb-2"></i>
+                            <span class="text-sm font-medium">Upload Image</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-serif text-xl font-bold text-brand-dark">Lake Victoria Tilapia</h3>
+                                <span class="text-brand-green font-bold">Ksh 2,200</span>
+                            </div>
+                            <p class="text-gray-600 text-sm">Pan-seared fillet in lemon-butter sauce with greens.</p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 group">
+                        <div
+                            class="h-56 bg-gray-200 flex flex-col items-center justify-center text-gray-400 relative group-hover:bg-gray-300 transition cursor-pointer">
+                            <i class="fa-solid fa-cloud-arrow-up text-4xl mb-2"></i>
+                            <span class="text-sm font-medium">Upload Image</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-serif text-xl font-bold text-brand-dark">Herb-Crusted Ribeye</h3>
+                                <span class="text-brand-green font-bold">Ksh 2,500</span>
+                            </div>
+                            <p class="text-gray-600 text-sm">Premium steak served with peppercorn sauce and fries.</p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 group">
+                        <div
+                            class="h-56 bg-gray-200 flex flex-col items-center justify-center text-gray-400 relative group-hover:bg-gray-300 transition cursor-pointer">
+                            <i class="fa-solid fa-cloud-arrow-up text-4xl mb-2"></i>
+                            <span class="text-sm font-medium">Upload Image</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-serif text-xl font-bold text-brand-dark">Coconut Chicken Curry</h3>
+                                <span class="text-brand-green font-bold">Ksh 1,600</span>
+                            </div>
+                            <p class="text-gray-600 text-sm">Tender chicken in rich coconut sauce with basmati rice.</p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 group">
+                        <div
+                            class="h-56 bg-gray-200 flex flex-col items-center justify-center text-gray-400 relative group-hover:bg-gray-300 transition cursor-pointer">
+                            <i class="fa-solid fa-cloud-arrow-up text-4xl mb-2"></i>
+                            <span class="text-sm font-medium">Upload Image</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-serif text-xl font-bold text-brand-dark">Truffle Mushroom Risotto</h3>
+                                <span class="text-brand-green font-bold">Ksh 1,900</span>
+                            </div>
+                            <p class="text-gray-600 text-sm">Creamy arborio rice with wild mushrooms and truffle oil.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 group">
+                        <div
+                            class="h-56 bg-gray-200 flex flex-col items-center justify-center text-gray-400 relative group-hover:bg-gray-300 transition cursor-pointer">
+                            <i class="fa-solid fa-cloud-arrow-up text-4xl mb-2"></i>
+                            <span class="text-sm font-medium">Upload Image</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-serif text-xl font-bold text-brand-dark">Slow-Cooked Lamb Chops</h3>
+                                <span class="text-brand-green font-bold">Ksh 2,400</span>
+                            </div>
+                            <p class="text-gray-600 text-sm">Succulent lamb chops with mint glaze and mashed potatoes.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Snacks -->
+                <div x-show="activeTab === 'snacks'" style="display: none;"
+                    x-transition:enter="transition ease-out duration-500"
+                    x-transition:enter-start="opacity-0 translate-y-8"
+                    x-transition:enter-end="opacity-100 translate-y-0" class="grid md:grid-cols-3 gap-8">
+
+                    <div
+                        class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 group">
+                        <div
+                            class="h-56 bg-gray-200 flex flex-col items-center justify-center text-gray-400 relative group-hover:bg-gray-300 transition cursor-pointer">
+                            <i class="fa-solid fa-cloud-arrow-up text-4xl mb-2"></i>
+                            <span class="text-sm font-medium">Upload Image</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-serif text-xl font-bold text-brand-dark">Crispy Beef Samosas</h3>
+                                <span class="text-brand-green font-bold">Ksh 500</span>
+                            </div>
+                            <p class="text-gray-600 text-sm">Trio of golden fried pastry filled with spiced minced beef.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 group">
+                        <div
+                            class="h-56 bg-gray-200 flex flex-col items-center justify-center text-gray-400 relative group-hover:bg-gray-300 transition cursor-pointer">
+                            <i class="fa-solid fa-cloud-arrow-up text-4xl mb-2"></i>
+                            <span class="text-sm font-medium">Upload Image</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-serif text-xl font-bold text-brand-dark">Spicy Chicken Wings</h3>
+                                <span class="text-brand-green font-bold">Ksh 900</span>
+                            </div>
+                            <p class="text-gray-600 text-sm">Tossed in our secret hot sauce, served with blue cheese
+                                dip.</p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 group">
+                        <div
+                            class="h-56 bg-gray-200 flex flex-col items-center justify-center text-gray-400 relative group-hover:bg-gray-300 transition cursor-pointer">
+                            <i class="fa-solid fa-cloud-arrow-up text-4xl mb-2"></i>
+                            <span class="text-sm font-medium">Upload Image</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-serif text-xl font-bold text-brand-dark">Vegetable Spring Rolls</h3>
+                                <span class="text-brand-green font-bold">Ksh 600</span>
+                            </div>
+                            <p class="text-gray-600 text-sm">Crispy rolls filled with julienne vegetables, sweet chili
+                                dip.</p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 group">
+                        <div
+                            class="h-56 bg-gray-200 flex flex-col items-center justify-center text-gray-400 relative group-hover:bg-gray-300 transition cursor-pointer">
+                            <i class="fa-solid fa-cloud-arrow-up text-4xl mb-2"></i>
+                            <span class="text-sm font-medium">Upload Image</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-serif text-xl font-bold text-brand-dark">Tomato & Basil Bruschetta</h3>
+                                <span class="text-brand-green font-bold">Ksh 700</span>
+                            </div>
+                            <p class="text-gray-600 text-sm">Toasted baguette topped with fresh tomatoes, basil, and
+                                garlic.</p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 group">
+                        <div
+                            class="h-56 bg-gray-200 flex flex-col items-center justify-center text-gray-400 relative group-hover:bg-gray-300 transition cursor-pointer">
+                            <i class="fa-solid fa-cloud-arrow-up text-4xl mb-2"></i>
+                            <span class="text-sm font-medium">Upload Image</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-serif text-xl font-bold text-brand-dark">Golden Calamari Rings</h3>
+                                <span class="text-brand-green font-bold">Ksh 950</span>
+                            </div>
+                            <p class="text-gray-600 text-sm">Lightly battered squid rings served with tartare sauce.</p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 group">
+                        <div
+                            class="h-56 bg-gray-200 flex flex-col items-center justify-center text-gray-400 relative group-hover:bg-gray-300 transition cursor-pointer">
+                            <i class="fa-solid fa-cloud-arrow-up text-4xl mb-2"></i>
+                            <span class="text-sm font-medium">Upload Image</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-serif text-xl font-bold text-brand-dark">Loaded Nachos Supreme</h3>
+                                <span class="text-brand-green font-bold">Ksh 1,100</span>
+                            </div>
+                            <p class="text-gray-600 text-sm">Corn chips topped with cheese, guacamole, salsa, and
+                                jalapenos.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dessert -->
+                <div x-show="activeTab === 'dessert'" style="display: none;"
+                    x-transition:enter="transition ease-out duration-500"
+                    x-transition:enter-start="opacity-0 translate-y-8"
+                    x-transition:enter-end="opacity-100 translate-y-0" class="grid md:grid-cols-3 gap-8">
+
+                    <div
+                        class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 group">
+                        <div
+                            class="h-56 bg-gray-200 flex flex-col items-center justify-center text-gray-400 relative group-hover:bg-gray-300 transition cursor-pointer">
+                            <i class="fa-solid fa-cloud-arrow-up text-4xl mb-2"></i>
+                            <span class="text-sm font-medium">Upload Image</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-serif text-xl font-bold text-brand-dark">New York Cheesecake</h3>
+                                <span class="text-brand-green font-bold">Ksh 800</span>
+                            </div>
+                            <p class="text-gray-600 text-sm">Classic creamy cheesecake with a graham cracker crust.</p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 group">
+                        <div
+                            class="h-56 bg-gray-200 flex flex-col items-center justify-center text-gray-400 relative group-hover:bg-gray-300 transition cursor-pointer">
+                            <i class="fa-solid fa-cloud-arrow-up text-4xl mb-2"></i>
+                            <span class="text-sm font-medium">Upload Image</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-serif text-xl font-bold text-brand-dark">Classic Tiramisu</h3>
+                                <span class="text-brand-green font-bold">Ksh 850</span>
+                            </div>
+                            <p class="text-gray-600 text-sm">Coffee-soaked ladyfingers layered with mascarpone cream.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 group">
+                        <div
+                            class="h-56 bg-gray-200 flex flex-col items-center justify-center text-gray-400 relative group-hover:bg-gray-300 transition cursor-pointer">
+                            <i class="fa-solid fa-cloud-arrow-up text-4xl mb-2"></i>
+                            <span class="text-sm font-medium">Upload Image</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-serif text-xl font-bold text-brand-dark">Seasonal Fruit Platter</h3>
+                                <span class="text-brand-green font-bold">Ksh 650</span>
+                            </div>
+                            <p class="text-gray-600 text-sm">A refreshing selection of the freshest local fruits.</p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 group">
+                        <div
+                            class="h-56 bg-gray-200 flex flex-col items-center justify-center text-gray-400 relative group-hover:bg-gray-300 transition cursor-pointer">
+                            <i class="fa-solid fa-cloud-arrow-up text-4xl mb-2"></i>
+                            <span class="text-sm font-medium">Upload Image</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-serif text-xl font-bold text-brand-dark">Chocolate Lava Cake</h3>
+                                <span class="text-brand-green font-bold">Ksh 900</span>
+                            </div>
+                            <p class="text-gray-600 text-sm">Warm chocolate cake with a molten center, served with ice
+                                cream.</p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 group">
+                        <div
+                            class="h-56 bg-gray-200 flex flex-col items-center justify-center text-gray-400 relative group-hover:bg-gray-300 transition cursor-pointer">
+                            <i class="fa-solid fa-cloud-arrow-up text-4xl mb-2"></i>
+                            <span class="text-sm font-medium">Upload Image</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-serif text-xl font-bold text-brand-dark">Vanilla Bean Ice Cream</h3>
+                                <span class="text-brand-green font-bold">Ksh 500</span>
+                            </div>
+                            <p class="text-gray-600 text-sm">Three scoops of premium vanilla bean ice cream.</p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 group">
+                        <div
+                            class="h-56 bg-gray-200 flex flex-col items-center justify-center text-gray-400 relative group-hover:bg-gray-300 transition cursor-pointer">
+                            <i class="fa-solid fa-cloud-arrow-up text-4xl mb-2"></i>
+                            <span class="text-sm font-medium">Upload Image</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-serif text-xl font-bold text-brand-dark">Warm Apple Pie</h3>
+                                <span class="text-brand-green font-bold">Ksh 750</span>
+                            </div>
+                            <p class="text-gray-600 text-sm">Traditional spiced apple pie served warm with custard.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Drinks -->
+                <div x-show="activeTab === 'drinks'" style="display: none;"
+                    x-transition:enter="transition ease-out duration-500"
+                    x-transition:enter-start="opacity-0 translate-y-8"
+                    x-transition:enter-end="opacity-100 translate-y-0" class="grid md:grid-cols-3 gap-8">
+
+                    <div
+                        class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 group">
+                        <div
+                            class="h-56 bg-gray-200 flex flex-col items-center justify-center text-gray-400 relative group-hover:bg-gray-300 transition cursor-pointer">
+                            <i class="fa-solid fa-cloud-arrow-up text-4xl mb-2"></i>
+                            <span class="text-sm font-medium">Upload Image</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-serif text-xl font-bold text-brand-dark">Classic Mojito</h3>
+                                <span class="text-brand-green font-bold">Ksh 850</span>
+                            </div>
+                            <p class="text-gray-600 text-sm">White rum, sugar, lime juice, soda water, and mint.</p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 group">
+                        <div
+                            class="h-56 bg-gray-200 flex flex-col items-center justify-center text-gray-400 relative group-hover:bg-gray-300 transition cursor-pointer">
+                            <i class="fa-solid fa-cloud-arrow-up text-4xl mb-2"></i>
+                            <span class="text-sm font-medium">Upload Image</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-serif text-xl font-bold text-brand-dark">House Red Wine</h3>
+                                <span class="text-brand-green font-bold">Ksh 900</span>
+                            </div>
+                            <p class="text-gray-600 text-sm">A glass of our selected Cabernet Sauvignon.</p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 group">
+                        <div
+                            class="h-56 bg-gray-200 flex flex-col items-center justify-center text-gray-400 relative group-hover:bg-gray-300 transition cursor-pointer">
+                            <i class="fa-solid fa-cloud-arrow-up text-4xl mb-2"></i>
+                            <span class="text-sm font-medium">Upload Image</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-serif text-xl font-bold text-brand-dark">Artisan Cappuccino</h3>
+                                <span class="text-brand-green font-bold">Ksh 400</span>
+                            </div>
+                            <p class="text-gray-600 text-sm">Double shot espresso with steamed milk foam.</p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 group">
+                        <div
+                            class="h-56 bg-gray-200 flex flex-col items-center justify-center text-gray-400 relative group-hover:bg-gray-300 transition cursor-pointer">
+                            <i class="fa-solid fa-cloud-arrow-up text-4xl mb-2"></i>
+                            <span class="text-sm font-medium">Upload Image</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-serif text-xl font-bold text-brand-dark">Fresh Passion Juice</h3>
+                                <span class="text-brand-green font-bold">Ksh 350</span>
+                            </div>
+                            <p class="text-gray-600 text-sm">Freshly squeezed passion fruit juice, chilled.</p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 group">
+                        <div
+                            class="h-56 bg-gray-200 flex flex-col items-center justify-center text-gray-400 relative group-hover:bg-gray-300 transition cursor-pointer">
+                            <i class="fa-solid fa-cloud-arrow-up text-4xl mb-2"></i>
+                            <span class="text-sm font-medium">Upload Image</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-serif text-xl font-bold text-brand-dark">Iced Lemon Tea</h3>
+                                <span class="text-brand-green font-bold">Ksh 400</span>
+                            </div>
+                            <p class="text-gray-600 text-sm">Refreshing black tea with lemon and ice.</p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition duration-300 group">
+                        <div
+                            class="h-56 bg-gray-200 flex flex-col items-center justify-center text-gray-400 relative group-hover:bg-gray-300 transition cursor-pointer">
+                            <i class="fa-solid fa-cloud-arrow-up text-4xl mb-2"></i>
+                            <span class="text-sm font-medium">Upload Image</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-serif text-xl font-bold text-brand-dark">Berry Smoothie</h3>
+                                <span class="text-brand-green font-bold">Ksh 600</span>
+                            </div>
+                            <p class="text-gray-600 text-sm">Blend of strawberries, blueberries, yogurt, and honey.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="text-center mt-16">
+                <a href="#" @click.prevent="showToast = true; setTimeout(() => showToast = false, 5000)"
+                    class="inline-block border-2 border-brand-green text-brand-green px-12 py-3 rounded-full font-bold hover:bg-brand-green hover:text-white transition duration-300 hover:shadow-lg text-lg">
+                    View Full Menu <i class="fa-solid fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+    </section>
+
+    <section id="services" class="py-24 bg-brand-green text-white animate-on-scroll">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="font-serif text-4xl font-bold mb-4 text-brand-gold">Host Your Special Occasion</h2>
+            <p class="text-white/90 text-lg mb-12">From private dates to graduation dinners, we offer bespoke service
+                and ambiance.</p>
+            <div class="grid md:grid-cols-3 gap-12 text-center">
+                <div
+                    class="p-8 border border-white/30 rounded-lg hover:bg-white/10 transition duration-300 transform hover:scale-[1.05] shadow-xl">
+                    <i class="fa-solid fa-heart text-5xl mb-4 text-brand-gold"></i>
+                    <h3 class="font-serif text-2xl font-bold mb-4">Intimate Dates</h3>
+                    <p class="text-white/80">Candlelit tables and curated tasting menus for the perfect evening.</p>
+                </div>
+                <div
+                    class="p-8 border border-white/30 rounded-lg hover:bg-white/10 transition duration-300 transform hover:scale-[1.05] shadow-xl">
+                    <i class="fa-solid fa-user-graduate text-5xl mb-4 text-brand-gold"></i>
+                    <h3 class="font-serif text-2xl font-bold mb-4">Milestone Dinners</h3>
+                    <p class="text-white/80">Celebrate graduation, birthdays, and anniversaries with family packages.
+                    </p>
+                </div>
+                <div
+                    class="p-8 border border-white/30 rounded-lg hover:bg-white/10 transition duration-300 transform hover:scale-[1.05] shadow-xl">
+                    <i class="fa-solid fa-champagne-glasses text-5xl mb-4 text-brand-gold"></i>
+                    <h3 class="font-serif text-2xl font-bold mb-4">Private Bookings</h3>
+                    <p class="text-white/80">Exclusive use of our private dining room for groups up to 30 guests.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials" class="py-24 relative bg-gray-900" x-data="{
+        active: 0,
+        autoplayInterval: 6000,
+        intervalId: null,
+        width: window.innerWidth,
+        testimonials: [
+            { name: 'Emily R.', text: 'The perfect spot for our anniversary. Elegant, quiet, and the food presentation was impeccable. Truly sophisticated dining.', stars: 5 },
+            { name: 'Sarah M.', text: 'We hosted our daughter\'s small graduation dinner here. The private room was beautiful and the staff made the night seamless.', stars: 5 },
+            { name: 'David O.', text: 'The presentation of the African dishes was stunning—elevated but still authentic. Highly recommended for a special evening out.', stars: 4.5 },
+            { name: 'Michael K.', text: 'Best goat meat in town! The flavors were rich and the meat was incredibly tender. A must-visit for foodies.', stars: 5 },
+            { name: 'Jessica L.', text: 'Lovely ambiance. The lighting and decor create such a warm, inviting atmosphere. Perfect for a romantic date.', stars: 5 },
+            { name: 'Brian N.', text: 'Great service from start to finish. The staff were attentive without being intrusive. A top-tier dining experience.', stars: 4 },
+            { name: 'Anita W.', text: 'Finally, a place that does authentic African cuisine with a modern twist. The Mukimo was just like my grandmother makes, but better!', stars: 5 },
+            { name: 'John D.', text: 'A hidden gem in Nairobi. I was blown away by the quality of the food and the professionalism of the team.', stars: 5 },
+            { name: 'Grace P.', text: 'Perfect for dates. My partner and I loved the quiet corner table and the curated wine list.', stars: 4.5 },
+            { name: 'Samuel T.', text: 'High quality food. You can taste the freshness in every bite. The Tilapia was cooked to perfection.', stars: 5 },
+            { name: 'Lisa M.', text: 'Will definitely come again. The dessert menu is to die for, especially the fruit platter with honey drizzle.', stars: 5 },
+            { name: 'Kevin B.', text: 'Top notch! From the valet parking to the final coffee, everything was handled with class.', stars: 5 }
+        ],
+        get itemsPerView() {
+            if (this.width >= 1024) return 3;
+            if (this.width >= 768) return 2;
+            return 1;
+        },
+        get pages() {
+            const pages = [];
+            for (let i = 0; i < this.testimonials.length; i += this.itemsPerView) {
+                pages.push(this.testimonials.slice(i, i + this.itemsPerView));
+            }
+            return pages;
+        },
+        get maxIndex() {
+            return this.pages.length - 1;
+        },
+        next() {
+            this.active = this.active >= this.maxIndex ? 0 : this.active + 1;
+        },
+        goTo(index) {
+            this.active = index;
+            this.resetAutoplay();
+        },
+        startAutoplay() {
+            if (this.intervalId) return;
+            this.intervalId = setInterval(() => this.next(), this.autoplayInterval);
+        },
+        stopAutoplay() {
+            clearInterval(this.intervalId);
+            this.intervalId = null;
+        },
+        resetAutoplay() {
+            this.stopAutoplay();
+            this.startAutoplay();
+        },
+        init() {
+            this.startAutoplay();
+            window.addEventListener('resize', () => {
+                this.width = window.innerWidth;
+                this.active = 0;
+            });
+        }
+    }">
+        <div class="absolute inset-0 z-0">
+            <img src="assets/images/pexels-robinstickel-70497.jpg" alt="Background"
+                class="w-full h-full object-cover opacity-60">
+            <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black/70"></div>
+        </div>
+
+        <div class="container mx-auto px-6 text-center relative z-10">
+            <h2 class="font-serif text-4xl font-bold text-white mb-16">
+                Acclaim and Testimonials
+            </h2>
+
+            <!-- Carousel Window -->
+            <div class="relative overflow-hidden" @mouseenter="stopAutoplay()" @mouseleave="startAutoplay()"
+                @touchstart="stopAutoplay()" @touchend="startAutoplay()">
+                <div class="flex transition-transform duration-700 ease-in-out"
+                    :style="`transform: translateX(-${active * 100}%)`">
+
+                    <template x-for="(page, pageIndex) in pages" :key="pageIndex">
+                        <div class="w-full flex-shrink-0 grid gap-6 px-2" :class="{
+                                 'grid-cols-1': itemsPerView === 1,
+                                 'grid-cols-2': itemsPerView === 2,
+                                 'grid-cols-3': itemsPerView === 3
+                             }">
+                            <template x-for="testimonial in page" :key="testimonial.name">
+                                <div class="h-full">
+                                    <div
+                                        class="bg-gray-50 p-8 rounded-xl shadow-lg border-t-4 border-brand-gold flex flex-col justify-between h-full transform hover:-translate-y-1 transition duration-300">
+                                        <div>
+                                            <div class="text-brand-gold mb-4 flex justify-center gap-1">
+                                                <template x-for="star in 5">
+                                                    <i class="fa-solid" :class="{
+                                                        'fa-star': star <= testimonial.stars,
+                                                        'fa-star-half-stroke': star - 0.5 === testimonial.stars,
+                                                        'fa-star text-gray-300': star > testimonial.stars && star - 0.5 > testimonial.stars
+                                                    }"></i>
+                                                </template>
+                                            </div>
+                                            <p class="text-gray-700 mb-6 italic text-md"
+                                                x-text="'&quot;' + testimonial.text + '&quot;'"></p>
+                                        </div>
+                                        <h4 class="font-bold text-brand-dark" x-text="'- ' + testimonial.name"></h4>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+
+                </div>
+            </div>
+
+            <!-- Navigation Dots -->
+            <div class="flex justify-center mt-10 gap-3">
+                <template x-for="(page, index) in pages" :key="index">
+                    <button @click="goTo(index)" class="h-3 rounded-full transition-all duration-300 shadow-sm"
+                        :class="active === index ? 'bg-brand-green w-8' : 'bg-gray-300 w-3 hover:bg-brand-green/50'"
+                        :aria-label="`Go to testimonial page ${index + 1}`">
+                    </button>
+                </template>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-24 bg-gray-50 animate-on-scroll">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row gap-0 bg-white rounded-3xl overflow-hidden shadow-2xl mb-12">
+
+                <div class="lg:w-1/3 p-12 bg-brand-dark text-white flex flex-col justify-center">
+                    <h2 class="font-serif text-3xl font-bold mb-8 text-brand-gold">Plan Your Visit</h2>
+
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <i class="fa-solid fa-location-dot mt-1 text-brand-green"></i>
+                            <div>
+                                <h4 class="font-bold text-lg">Location</h4>
+                                <p class="text-gray-300">Nairobi, Kenya</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <i class="fa-solid fa-phone mt-1 text-brand-green"></i>
+                            <div>
+                                <h4 class="font-bold text-lg">Phone</h4>
+                                <p class="text-gray-300">+254 712 345 678</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <i class="fa-solid fa-envelope mt-1 text-brand-green"></i>
+                            <div>
+                                <h4 class="font-bold text-lg">Email</h4>
+                                <p class="text-gray-300">events@savorybites.co.ke</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <i class="fa-regular fa-clock mt-1 text-brand-green"></i>
+                            <div>
+                                <h4 class="font-bold text-lg">Hours</h4>
+                                <p class="text-gray-300">Tue - Sun: 5:00 PM - 11:00 PM</p>
+                                <p class="text-gray-300 text-sm italic">Closed Mondays for Private Events</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-10 pt-6 border-t border-gray-700 flex gap-4">
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-green transition"><i
+                                class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-green transition"><i
+                                class="fa-brands fa-instagram"></i></a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-green transition"><i
+                                class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <div class="lg:w-2/3 p-12 bg-white">
+                    <h3 class="font-serif text-3xl font-bold text-brand-dark mb-2">Book Your Event</h3>
+                    <p class="text-gray-600 mb-8">Tell us about your occasion and a dedicated event coordinator will
+                        reach out to confirm availability.</p>
+
+                    <form action="#" method="POST" class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-gray-700">Full Name</label>
+                                <input type="text" id="name" name="name" required
+                                    class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-3 focus:ring-brand-green focus:border-brand-green transition">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-gray-700">Email Address</label>
+                                <input type="email" id="email" name="email" required
+                                    class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-3 focus:ring-brand-green focus:border-brand-green transition">
+                            </div>
+                            <div>
+                                <label for="phone" class="block text-sm font-medium text-gray-700">Phone Number</label>
+                                <input type="tel" id="phone" name="phone"
+                                    class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-3 focus:ring-brand-green focus:border-brand-green transition">
+                            </div>
+                            <div>
+                                <label for="event_type" class="block text-sm font-medium text-gray-700">Type of
+                                    Event</label>
+                                <select id="event_type" name="event_type" required
+                                    class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-3 focus:ring-brand-green focus:border-brand-green transition bg-white">
+                                    <option value="">Select Event Type</option>
+                                    <option value="date">Romantic Date/Anniversary</option>
+                                    <option value="graduation">Graduation Dinner</option>
+                                    <option value="family">Family Gathering</option>
+                                    <option value="corporate">Corporate/Business</option>
+                                    <option value="other">Other Celebration</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid md:grid-cols-3 gap-6">
+                            <div>
+                                <label for="date" class="block text-sm font-medium text-gray-700">Preferred Date</label>
+                                <input type="date" id="date" name="date" required
+                                    class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-3 focus:ring-brand-green focus:border-brand-green transition">
+                            </div>
+                            <div>
+                                <label for="time" class="block text-sm font-medium text-gray-700">Preferred Time</label>
+                                <input type="time" id="time" name="time" required
+                                    class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-3 focus:ring-brand-green focus:border-brand-green transition">
+                            </div>
+                            <div>
+                                <label for="guests" class="block text-sm font-medium text-gray-700">Number of
+                                    Guests</label>
+                                <input type="number" id="guests" name="guests" min="2" max="50" required
+                                    class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-3 focus:ring-brand-green focus:border-brand-green transition">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-700">Additional Details /
+                                Requests</label>
+                            <textarea id="message" name="message" rows="4"
+                                class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-3 focus:ring-brand-green focus:border-brand-green transition"></textarea>
+                        </div>
+
+                        <div class="pt-4">
+                            <button type="submit"
+                                class="w-full py-3 px-6 border border-transparent rounded-full shadow-lg text-lg font-semibold text-white bg-brand-green hover:bg-opacity-90 transition duration-300 transform hover:scale-[1.01] focus:outline-none focus:ring-2 focus:ring-brand-green focus:ring-offset-2">
+                                Send Event Inquiry
+                                <i class="fa-solid fa-paper-plane ml-2"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div id="map-placeholder" class="bg-gray-200 h-96 w-full rounded-3xl shadow-2xl relative overflow-hidden">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.8227154529086!2d36.81661287476305!3d-1.2800107356188495!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f116caa0eaf53%3A0xec46191a56fb1cae!2sNairobi%20cbd!5e0!3m2!1sen!2ske!4v1764674503430!5m2!1sen!2ske"
+                    width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-brand-dark text-gray-400 py-12 border-t border-gray-700">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center">
+            <div class="mb-4 md:mb-0">
+                <span class="text-xl font-serif text-white font-bold">Savory Bites</span>
+                <p class="text-sm mt-1">© 2024. All Rights Reserved. Designed for elegance.</p>
+            </div>
+            <div class="flex space-x-8 text-sm">
+                <a href="#" class="hover:text-brand-green transition">Menu</a>
+                <a href="#" class="hover:text-brand-green transition">Careers</a>
+                <a href="#" class="hover:text-brand-green transition">Privacy</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const closeBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const overlay = document.getElementById('mobile-menu-overlay');
+
+        function openMenu() {
+            mobileMenu.classList.add('open');
+            mobileMenu.classList.remove('mobile-menu-slide');
+            overlay.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMenu() {
+            mobileMenu.classList.remove('open');
+            mobileMenu.classList.add('mobile-menu-slide');
+            overlay.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        menuBtn.addEventListener('click', openMenu);
+        closeBtn.addEventListener('click', closeMenu);
+        overlay.addEventListener('click', closeMenu);
+
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', closeMenu);
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in-up');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1,
+        });
+
+        document.querySelectorAll('.animate-on-scroll').forEach(element => {
+            observer.observe(element);
+        });
+
+        document.querySelectorAll('.slide-1 [class*="animation-delay"]').forEach(element => {
+            const delayMatch = element.className.match(/\[animation-delay:([^\]]+)\]/);
+            if (delayMatch && delayMatch[1]) {
+                element.style.animationDelay = delayMatch[1];
+                element.classList.add('fade-in-up');
+            }
+        });
+    </script>
+    
+    <!-- Booking System Script -->
+    <script src="assets/js/booking.js"></script>
+</body>
+
+</html>

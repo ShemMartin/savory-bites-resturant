@@ -1,0 +1,28 @@
+# Docker files
+Dockerfile
+docker-compose.yml
+
+# Data directory (but keep the folder)
+data/*.json
+
+# Node modules if any
+node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+fix_html.js
+update_button.js
+update_menu.js
+update_menu.py
